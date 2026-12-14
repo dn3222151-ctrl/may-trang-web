@@ -300,6 +300,53 @@ node tools/generate-supabase-seed.mjs
 
 ---
 
+## 13. Hướng dẫn đẩy commit lên GitHub
+
+Khi chỉnh sửa code trong dự án (ví dụ cập nhật sản phẩm, giao diện hoặc số liệu), làm theo các bước sau trong Terminal (PowerShell hoặc Git Bash) tại thư mục gốc dự án:
+
+1. **(Tuỳ chọn) Sinh lại file seed Supabase** nếu bạn có sửa `assets/js/data/catalog.js` hoặc `seed.js`:
+```bash
+node tools/generate-supabase-seed.mjs
+```
+
+2. **Kiểm tra các file đã thay đổi:**
+```bash
+git status
+```
+
+3. **Thêm toàn bộ thay đổi vào staging:**
+```bash
+git add .
+```
+
+4. **Tạo commit với mô tả ngắn gọn:**
+```bash
+git commit -m "Mô tả ngắn gọn thay đổi của bạn"
+```
+
+5. **Đẩy commit lên nhánh `main` trên GitHub:**
+```bash
+git push origin main
+```
+
+### Một số lưu ý thường gặp
+- **Nếu GitHub báo nhánh remote có commit mới hơn (rejected / non-fast-forward):** kéo code mới về trước rồi đẩy lại:
+```bash
+git pull --rebase origin main
+git push origin main
+```
+- **Nếu là thư mục mới chưa kết nối remote GitHub:**
+```bash
+git init
+git remote add origin https://github.com/dn3222151-ctrl/may-trang-web.git
+git fetch origin
+git checkout -b main
+git reset origin/main
+```
+- **Tự động deploy Vercel:** Sau khi `git push origin main` thành công, Vercel đã kết nối repo sẽ tự động build và cập nhật website.
+
+---
+
 Bản dashboard gốc được sao lưu tại `_backup/dashboard-v1.html` (nếu có). `Wed.html` là bản thiết kế ban đầu.
 
 © 2026 Mây Trắng.
