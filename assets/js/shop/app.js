@@ -320,8 +320,17 @@
   function renderHome() {
     const catalog = MT.catalog;
     const content = MT.content;
+    const sf = (MT.db.settings() && MT.db.settings().storefront) || {};
+    const slides = Array.isArray(sf.banners) && sf.banners.length ? sf.banners : catalog.heroSlides;
+    const heroMeta = Array.isArray(sf.heroMeta) && sf.heroMeta.length === 3 ? sf.heroMeta : [
+      { value: '1.200+', label: 'Đơn hàng mục tiêu' },
+      { value: '100%', label: 'Nguyên liệu Việt' },
+      { value: '30 ngày', label: 'Đổi trả dễ dàng' },
+    ];
+    const brandImgEl = document.querySelector('#brand .brand-split__media img');
+    if (brandImgEl && sf.brandImage) brandImgEl.src = sf.brandImage;
 
-    document.getElementById('heroSlides').innerHTML = catalog.heroSlides.map((slide, i) => (
+    document.getElementById('heroSlides').innerHTML = slides.map((slide, i) => (
       '<div class="hero__slide ' + (i === 0 ? 'active' : '') + '" data-slide="' + i + '">' +
         '<div class="hero__grid">' +
           '<div class="hero__text">' +
@@ -333,9 +342,7 @@
               '<a href="#/san-pham" class="btn btn--ghost">Tất cả sản phẩm</a>' +
             '</div>' +
             '<div class="hero__meta">' +
-              '<div><strong>32.000+</strong><span>Khách hàng tin dùng</span></div>' +
-              '<div><strong>100%</strong><span>Nguyên liệu Việt</span></div>' +
-              '<div><strong>30 ngày</strong><span>Đổi trả dễ dàng</span></div>' +
+              heroMeta.map((m) => '<div><strong>' + esc(m.value) + '</strong><span>' + esc(m.label) + '</span></div>').join('') +
             '</div>' +
           '</div>' +
           '<div class="hero__visual">' +
@@ -346,7 +353,7 @@
       '</div>'
     )).join('');
 
-    document.getElementById('heroDots').innerHTML = catalog.heroSlides.map((_, i) =>
+    document.getElementById('heroDots').innerHTML = slides.map((_, i) =>
       '<button type="button" data-hero-dot="' + i + '" aria-label="Slide ' + (i + 1) + '" class="' + (i === 0 ? 'active' : '') + '"></button>'
     ).join('');
 

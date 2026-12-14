@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    MÂY TRẮNG – Dashboard: Cài đặt, mã giảm giá, dữ liệu, Supabase
    ========================================================================== */
 (function () {
@@ -9,6 +9,7 @@
   const ST = (D.settingsState = D.settingsState || { tab: 'store' });
   const TABS = [
     ['store', 'Cửa hàng', 'pin'],
+    ['banners', 'Banner trang chủ', 'image'],
     ['shipping', 'Vận chuyển', 'truck'],
     ['finance', 'Tài chính', 'wallet'],
     ['coupons', 'Mã giảm giá', 'gift'],
@@ -40,6 +41,149 @@
       '</div>' +
       '<button class="btn btn-primary" type="button" id="saveStore">' + D.icon('check', 14) + ' Lưu thông tin</button>' +
     '</div>';
+  }
+
+  /* ------------------------------- Banners -------------------------------- */
+  function getBanners() {
+    const sf = MT.db.settings().storefront || {};
+    if (Array.isArray(sf.banners) && sf.banners.length) return sf.banners;
+    return (MT.catalog.heroSlides || []).map((s, i) => Object.assign({ id: 'BN-' + (i + 1) }, s));
+  }
+
+  function getHeroMeta() {
+    const sf = MT.db.settings().storefront || {};
+    if (Array.isArray(sf.heroMeta) && sf.heroMeta.length === 3) return sf.heroMeta;
+    return [
+      { value: '1.200+', label: 'Đơn hàng mục tiêu' },
+      { value: '100%', label: 'Nguyên liệu Việt' },
+      { value: '30 ngày', label: 'Đổi trả dễ dàng' },
+    ];
+  }
+
+  function bannersPanel() {
+    const banners = getBanners();
+    const meta = getHeroMeta();
+    const brandImg = (MT.db.settings().storefront || {}).brandImage || 'assets/img/ingredients/lotus.svg';
+    return '<div class="settings-panel">' +
+      '<div style="display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap">' +
+        '<div><h3>Banner trang chủ (Hero)</h3><p class="panel-sub">Thêm, sửa, xoá hoặc sắp xếp các slide banner hiển thị ở đầu trang chủ. Tự động đồng bộ lên website và Supabase.</p></div>' +
+        '<div style="display:flex;gap:.45rem;flex-wrap:wrap">' +
+          '<button class="btn btn-sm" type="button" id="resetBanners">' + D.icon('refresh', 13) + ' Mặc định</button>' +
+          '<button class="btn btn-primary btn-sm" type="button" id="addBanner">' + D.icon('plus', 14) + ' Thêm banner</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="table-wrap" style="border:1px solid var(--db-line);border-radius:10px;margin-top:.8rem"><table><thead><tr><th>Ảnh</th><th>Nội dung banner</th><th>Nút bấm &amp; liên kết</th><th>Thứ tự</th><th></th></tr></thead><tbody>' +
+        (banners.length ? banners.map((b, i) =>
+          '<tr>' +
+            '<td style="width:74px"><img src="' + U.esc(b.image || '') + '" alt="" style="width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid var(--db-line);background:#F8FAFC" data-fallback></td>' +
+            '<td><span class="badge badge-gray no-dot" style="margin-bottom:.25rem">' + U.esc(b.eyebrow || 'Banner') + '</span>' +
+              '<div style="font-weight:700;font-size:.82rem;line-height:1.3">' + String(b.title || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '') + '</div>' +
+              '<div style="font-size:.68rem;color:var(--db-muted);margin-top:.15rem;max-width:340px">' + U.esc(U.truncate(b.desc || '', 90)) + '</div></td>' +
+            '<td><div style="font-weight:600;font-size:.76rem">' + U.esc(b.cta || '—') + '</div><div style="font-size:.66rem;color:var(--db-muted)">' + U.esc(b.href || '#/') + '</div></td>' +
+            '<td style="white-space:nowrap">' +
+              '<button class="btn btn-sm btn-icon" type="button" data-move-banner="' + i + ':-1" title="Lên"' + (i === 0 ? ' disabled' : '') + '>↑</button> ' +
+              '<button class="btn btn-sm btn-icon" type="button" data-move-banner="' + i + ':1" title="Xuống"' + (i === banners.length - 1 ? ' disabled' : '') + '>↓</button>' +
+            '</td>' +
+            '<td><div class="table-actions">' +
+              '<button class="btn btn-sm btn-icon" type="button" data-edit-banner="' + i + '" title="Sửa">' + D.icon('edit', 13) + '</button>' +
+              '<button class="btn btn-sm btn-icon" type="button" data-del-banner="' + i + '" title="Xoá">' + D.icon('trash', 13) + '</button>' +
+            '</div></td>' +
+          '</tr>'
+        ).join('') : '<tr><td colspan="5"><div class="empty-state"><h3>Chưa có banner nào</h3><p>Bấm “Thêm banner” để tạo slide đầu tiên.</p></div></td></tr>') +
+      '</tbody></table></div>' +
+      '<div class="settings-block" style="margin-top:1.2rem"><h4>3 chỉ số nổi bật dưới Banner &amp; Ảnh câu chuyện thương hiệu</h4>' +
+        meta.map((m, idx) =>
+          '<div class="field-row">' +
+            field('Số liệu ' + (idx + 1), 'hmVal' + idx, m.value) +
+            field('Mô tả ' + (idx + 1), 'hmLbl' + idx, m.label) +
+          '</div>'
+        ).join('') +
+        '<div class="field"><label for="sfBrandImg">Ảnh phần Câu chuyện thương hiệu</label>' +
+          '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">' +
+            '<img id="sfBrandPreview" src="' + U.esc(brandImg) + '" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--db-line)" data-fallback>' +
+            '<input class="input" id="sfBrandImg" value="' + U.esc(brandImg) + '" style="flex:1;min-width:220px" placeholder="assets/img/ingredients/lotus.svg hoặc URL ảnh">' +
+            '<label class="btn btn-sm" style="cursor:pointer;margin:0">Chọn ảnh từ máy<input type="file" id="sfBrandFile" accept="image/*" hidden></label>' +
+          '</div>' +
+        '</div>' +
+        '<button class="btn btn-primary" type="button" id="saveHeroMeta">' + D.icon('check', 14) + ' Lưu chỉ số &amp; ảnh thương hiệu</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function openBannerForm(idx) {
+    const banners = getBanners();
+    const isNew = idx == null;
+    const b = isNew ? { eyebrow: '', title: '', desc: '', image: 'assets/img/hero/hero-1.svg', cta: 'Khám phá ngay', href: '#/san-pham' } : banners[idx];
+    const body =
+      '<div class="field-row">' +
+        '<div class="field"><label>Nhãn nhỏ (Eyebrow)</label><input class="input" id="bnEyebrow" value="' + U.esc(b.eyebrow || '') + '" placeholder="Bộ sưu tập mới 2026"></div>' +
+        '<div class="field"><label>Chữ trên nút CTA <span class="req">*</span></label><input class="input" id="bnCta" value="' + U.esc(b.cta || '') + '" placeholder="Khám phá phấn phủ"><span class="field-error">Nhập chữ cho nút bấm.</span></div>' +
+      '</div>' +
+      '<div class="field"><label>Tiêu đề lớn <span class="req">*</span></label><input class="input" id="bnTitle" value="' + U.esc(b.title || '') + '" placeholder="Phấn phủ <em>Mây Trắng</em><br>mỏng nhẹ như mây"><span class="field-hint">Hỗ trợ thẻ &lt;em&gt;tô hồng&lt;/em&gt; và &lt;br&gt; xuống dòng.</span><span class="field-error">Vui lòng nhập tiêu đề banner.</span></div>' +
+      '<div class="field"><label>Mô tả ngắn</label><textarea class="textarea" id="bnDesc" rows="2" placeholder="Mô tả ngắn hiển thị dưới tiêu đề…">' + U.esc(b.desc || '') + '</textarea></div>' +
+      '<div class="field"><label>Đường dẫn khi bấm nút</label><input class="input" id="bnHref" value="' + U.esc(b.href || '#/san-pham') + '" placeholder="#/san-pham/phan-phu-kiem-dau-may-trang"></div>' +
+      '<div class="field"><label>Ảnh banner</label>' +
+        '<div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">' +
+          '<img id="bnPreview" src="' + U.esc(b.image || '') + '" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--db-line);background:#F8FAFC" data-fallback>' +
+          '<div style="flex:1;min-width:220px;display:grid;gap:.45rem">' +
+            '<input class="input" id="bnImage" value="' + U.esc(b.image || '') + '" placeholder="assets/img/hero/hero-1.svg hoặc https://...">' +
+            '<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">' +
+              '<label class="btn btn-sm" style="cursor:pointer;margin:0">Tải ảnh từ máy<input type="file" id="bnFile" accept="image/*" hidden></label>' +
+              '<span style="font-size:.66rem;color:var(--db-muted)">Tự động nén gọn để đồng bộ nhanh lên Supabase</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    D.modal({
+      title: isNew ? 'Thêm banner trang chủ' : 'Chỉnh sửa banner #' + (idx + 1),
+      size: 'lg',
+      body,
+      footer: '<button class="btn" type="button" data-modal-close>Huỷ</button><button class="btn btn-primary" type="button" id="bnSubmit">' + (isNew ? 'Thêm banner' : 'Lưu thay đổi') + '</button>',
+      onMount(el, close) {
+        const imgInput = el.querySelector('#bnImage');
+        const preview = el.querySelector('#bnPreview');
+        const fileInput = el.querySelector('#bnFile');
+        imgInput.addEventListener('input', () => { preview.src = imgInput.value.trim(); });
+        fileInput.addEventListener('change', async () => {
+          const f = fileInput.files[0];
+          if (!f) return;
+          try {
+            const dataUrl = await U.compressImage(f, 1200, 0.8);
+            imgInput.value = dataUrl;
+            preview.src = dataUrl;
+            D.toast('Đã tải ảnh banner', 'success');
+          } catch (err) { D.toast('Không thể đọc ảnh: ' + err.message, 'error'); }
+        });
+        el.querySelector('#bnSubmit').addEventListener('click', () => {
+          const titleEl = el.querySelector('#bnTitle');
+          const ctaEl = el.querySelector('#bnCta');
+          [titleEl.closest('.field'), ctaEl.closest('.field')].forEach((f) => f.classList.remove('invalid'));
+          let ok = true;
+          if (!titleEl.value.trim()) { titleEl.closest('.field').classList.add('invalid'); ok = false; }
+          if (!ctaEl.value.trim()) { ctaEl.closest('.field').classList.add('invalid'); ok = false; }
+          if (!ok) return;
+          const nextItem = {
+            id: isNew ? 'BN-' + Date.now() : (b.id || 'BN-' + (idx + 1)),
+            eyebrow: el.querySelector('#bnEyebrow').value.trim(),
+            title: titleEl.value.trim(),
+            desc: el.querySelector('#bnDesc').value.trim(),
+            image: imgInput.value.trim() || 'assets/img/hero/hero-1.svg',
+            cta: ctaEl.value.trim(),
+            href: el.querySelector('#bnHref').value.trim() || '#/san-pham',
+          };
+          const list = getBanners().slice();
+          if (isNew) list.push(nextItem); else list[idx] = nextItem;
+          MT.db.updateSettings((st) => {
+            st.storefront = st.storefront || {};
+            st.storefront.banners = list;
+          });
+          D.toast(isNew ? 'Đã thêm banner mới' : 'Đã cập nhật banner', 'success');
+          close();
+          refreshPanel();
+        });
+      },
+    });
   }
 
   /* ------------------------------ Shipping -------------------------------- */
@@ -237,6 +381,7 @@
   /* -------------------------------- Render -------------------------------- */
   function panelHtml() {
     switch (ST.tab) {
+      case 'banners': return bannersPanel();
       case 'shipping': return shippingPanel();
       case 'finance': return financePanel();
       case 'coupons': return couponsPanel();
@@ -266,6 +411,73 @@
           st.store.bank.name = get('stBankName'); st.store.bank.no = get('stBankNo'); st.store.bank.holder = get('stBankHolder');
         });
         D.toast('Đã lưu thông tin cửa hàng', 'success');
+      });
+    }
+    if (tab === 'banners') {
+      const add = document.getElementById('addBanner');
+      if (add) add.addEventListener('click', () => openBannerForm());
+      const reset = document.getElementById('resetBanners');
+      if (reset) reset.addEventListener('click', async () => {
+        const ok = await D.confirm({ title: 'Khôi phục banner mặc định?', message: 'Toàn bộ banner hiện tại sẽ được đặt lại về 3 banner mặc định của Mây Trắng.', confirmText: 'Khôi phục' });
+        if (!ok) return;
+        MT.db.updateSettings((st) => {
+          st.storefront = st.storefront || {};
+          st.storefront.banners = (MT.catalog.heroSlides || []).map((s, idx) => Object.assign({ id: 'BN-' + (idx + 1) }, s));
+          st.storefront.heroMeta = [
+            { value: '1.200+', label: 'Đơn hàng mục tiêu' },
+            { value: '100%', label: 'Nguyên liệu Việt' },
+            { value: '30 ngày', label: 'Đổi trả dễ dàng' },
+          ];
+          st.storefront.brandImage = 'assets/img/ingredients/lotus.svg';
+        });
+        D.toast('Đã khôi phục banner mặc định', 'success');
+        refreshPanel();
+      });
+      document.querySelectorAll('[data-edit-banner]').forEach((b) => b.addEventListener('click', () => openBannerForm(Number(b.dataset.editBanner))));
+      document.querySelectorAll('[data-move-banner]').forEach((b) => b.addEventListener('click', () => {
+        const [idxStr, dirStr] = b.dataset.moveBanner.split(':');
+        const idx = Number(idxStr), dir = Number(dirStr);
+        const list = getBanners().slice();
+        const target = idx + dir;
+        if (target < 0 || target >= list.length) return;
+        const tmp = list[idx]; list[idx] = list[target]; list[target] = tmp;
+        MT.db.updateSettings((st) => { st.storefront = st.storefront || {}; st.storefront.banners = list; });
+        refreshPanel();
+      }));
+      document.querySelectorAll('[data-del-banner]').forEach((b) => b.addEventListener('click', async () => {
+        const idx = Number(b.dataset.delBanner);
+        const list = getBanners().slice();
+        if (list.length <= 1) { D.toast('Cần giữ lại ít nhất 1 banner trên trang chủ', 'error'); return; }
+        const ok = await D.confirm({ title: 'Xoá banner #' + (idx + 1) + '?', message: 'Banner này sẽ không còn hiển thị trên trang chủ.', confirmText: 'Xoá', danger: true });
+        if (!ok) return;
+        list.splice(idx, 1);
+        MT.db.updateSettings((st) => { st.storefront = st.storefront || {}; st.storefront.banners = list; });
+        D.toast('Đã xoá banner', 'success');
+        refreshPanel();
+      }));
+      const brandInput = document.getElementById('sfBrandImg');
+      const brandPrev = document.getElementById('sfBrandPreview');
+      const brandFile = document.getElementById('sfBrandFile');
+      if (brandInput && brandPrev) brandInput.addEventListener('input', () => { brandPrev.src = brandInput.value.trim(); });
+      if (brandFile) brandFile.addEventListener('change', async () => {
+        const f = brandFile.files[0];
+        if (!f) return;
+        try {
+          const dataUrl = await U.compressImage(f, 1200, 0.8);
+          brandInput.value = dataUrl;
+          brandPrev.src = dataUrl;
+          D.toast('Đã tải ảnh câu chuyện thương hiệu', 'success');
+        } catch (err) { D.toast('Không thể đọc ảnh: ' + err.message, 'error'); }
+      });
+      const saveMeta = document.getElementById('saveHeroMeta');
+      if (saveMeta) saveMeta.addEventListener('click', () => {
+        const val = (id) => (document.getElementById(id) ? document.getElementById(id).value.trim() : '');
+        MT.db.updateSettings((st) => {
+          st.storefront = st.storefront || {};
+          st.storefront.heroMeta = [0, 1, 2].map((i) => ({ value: val('hmVal' + i), label: val('hmLbl' + i) }));
+          st.storefront.brandImage = val('sfBrandImg') || 'assets/img/ingredients/lotus.svg';
+        });
+        D.toast('Đã lưu chỉ số nổi bật & ảnh thương hiệu', 'success');
       });
     }
     if (tab === 'shipping') {

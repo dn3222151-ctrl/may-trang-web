@@ -452,6 +452,7 @@
               '<option value="all">Mọi tồn kho</option><option value="low" ' + (S.productStock === 'low' ? 'selected' : '') + '>Sắp hết (≤10)</option>' +
               '<option value="out" ' + (S.productStock === 'out' ? 'selected' : '') + '>Hết hàng</option>' +
               '<option value="inactive" ' + (S.productStock === 'inactive' ? 'selected' : '') + '>Ngừng bán</option></select>' +
+            '<button class="btn btn-sm" type="button" id="editBannersBtn">' + D.icon('image', 14) + ' Banner trang chủ</button>' +
             '<button class="btn btn-primary btn-sm" type="button" id="addProduct">' + D.icon('plus', 14) + ' Thêm sản phẩm</button>' +
           '</div></div></div>' +
           '<div class="table-wrap"><table><thead><tr><th>Sản phẩm</th><th class="num">Giá bán</th><th class="num">Giá vốn</th><th class="num">Biên LN</th><th>Tồn kho</th><th>Trạng thái</th><th></th></tr></thead>' +
@@ -469,6 +470,8 @@
       if (stock) stock.addEventListener('change', () => { S.productStock = stock.value; refreshProductsTable(); });
       const add = document.getElementById('addProduct');
       if (add) add.addEventListener('click', () => D.openProductForm());
+      const bnBtn = document.getElementById('editBannersBtn');
+      if (bnBtn) bnBtn.addEventListener('click', () => { D.settingsState = D.settingsState || {}; D.settingsState.tab = 'banners'; D.go('settings'); });
     },
   });
 })();

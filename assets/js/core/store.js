@@ -106,6 +106,21 @@
     });
     if (inventoryDirty) storage.set('inventory', db.data.inventory);
 
+    // Đảm bảo storefront.banners & heroMeta luôn có giá trị mặc định
+    const sf = (db.data.settings && (db.data.settings.storefront = db.data.settings.storefront || {}));
+    if (sf && !Array.isArray(sf.banners)) {
+      sf.banners = (MT.catalog.heroSlides || []).map((s, idx) => Object.assign({ id: 'BN-' + (idx + 1) }, s));
+      if (!Array.isArray(sf.heroMeta)) {
+        sf.heroMeta = [
+          { value: '1.200+', label: 'Đơn hàng mục tiêu' },
+          { value: '100%', label: 'Nguyên liệu Việt' },
+          { value: '30 ngày', label: 'Đổi trả dễ dàng' },
+        ];
+      }
+      if (!sf.brandImage) sf.brandImage = 'assets/img/ingredients/lotus.svg';
+      storage.set('settings', db.data.settings);
+    }
+
     // Nâng cấp dữ liệu cũ: đổi tên CEO theo yêu cầu
     const ceo = (db.data.members || []).find((m) => m.id === 'MB-01');
     if (ceo && ceo.name === 'Lại Trọng Việt') {

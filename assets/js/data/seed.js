@@ -106,6 +106,13 @@ MT.seed = (function () {
       storefront: {
         returnDays: 30,
         installmentNote: 'Thanh toán an toàn, thông tin thẻ không được lưu trên hệ thống.',
+        banners: (MT.catalog && MT.catalog.heroSlides ? MT.catalog.heroSlides : []).map((s, idx) => Object.assign({ id: 'BN-' + (idx + 1) }, s)),
+        heroMeta: [
+          { value: '1.200+', label: 'Đơn hàng mục tiêu' },
+          { value: '100%', label: 'Nguyên liệu Việt' },
+          { value: '30 ngày', label: 'Đổi trả dễ dàng' },
+        ],
+        brandImage: 'assets/img/ingredients/lotus.svg',
       },
       updatedAt: new Date().toISOString(),
     };
@@ -227,10 +234,7 @@ MT.seed = (function () {
         const discount = 0;
         const couponCode = '';
         const afterDiscount = subtotal - discount;
-        let shippingFee = 0;
-        if (channel === 'website' || channel === 'facebook') {
-          shippingFee = afterDiscount >= settings.shipping.freeThreshold ? 0 : feeFor(customer.province);
-        }
+        const shippingFee = 0;
         const total = afterDiscount + shippingFee;
         let paymentMethod = 'cod';
         if (channel === 'shopee' || channel === 'tiktok') paymentMethod = 'platform';
