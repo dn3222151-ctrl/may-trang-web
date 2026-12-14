@@ -139,6 +139,7 @@
       });
     });
     if (tasksDirty) storage.set('tasks', db.data.tasks);
+    if (dedupeTaskCodes()) storage.set('tasks', db.data.tasks);
 
     storage.set('meta', { seedVersion, initializedAt: new Date().toISOString(), appVersion: MT.config.version });
     db.ready = true;
@@ -680,6 +681,40 @@
   db.members = members;
 
   /* --------------------------------- Tasks --------------------------------- */
+  function nextTaskCode(list) {
+    const all = list || (db.data && db.data.tasks) || [];
+    const used = new Set(all.map((t) => String(t.code || '').toUpperCase()).filter(Boolean));
+    let max = 0;
+    all.forEach((t) => {
+      const m = /^CV-(\d+)$/i.exec(String(t.code || '').trim());
+      if (m) max = Math.max(max, Number(m[1]) || 0);
+    });
+    let n = Math.max(max + 1, all.length + 1);
+    let code = 'CV-' + String(n).padStart(3, '0');
+    while (used.has(code)) {
+      n += 1;
+      code = 'CV-' + String(n).padStart(3, '0');
+    }
+    return code;
+  }
+
+  function dedupeTaskCodes() {
+    const list = (db.data && db.data.tasks) || [];
+    const seen = new Set();
+    let changed = false;
+    list.forEach((t) => {
+      const raw = String(t.code || '').trim().toUpperCase();
+      if (!raw || seen.has(raw)) {
+        t.code = nextTaskCode(list);
+        seen.add(t.code.toUpperCase());
+        changed = true;
+      } else {
+        seen.add(raw);
+      }
+    });
+    return changed;
+  }
+
   const tasks = {
     all() { return db.data.tasks || []; },
     get(id) { return tasks.all().find((t) => t.id === id) || null; },
@@ -708,9 +743,8 @@
         MT.bus.emit('tasks:change');
         return t;
       }
-      const n = tasks.all().length + 1;
       const task = Object.assign({
-        id: U.uid('TK'), code: 'CV-' + String(n).padStart(3, '0'),
+        id: U.uid('TK'), code: nextTaskCode(),
         status: 'todo', progress: 0, priority: 'medium', desc: '',
         createdAt: new Date().toISOString(), evidence: [], activity: [],
         estimateHours: 0, actualHours: 0, tags: [],
