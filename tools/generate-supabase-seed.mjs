@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 
-const BASE = 'C:/Users/dn322/Documents/deepseek-harness/default-workspace/maytrang-web';
+const BASE = process.cwd();
 const SRC = BASE + '/assets/js';
 const files = ['config.js', 'core/util.js', 'data/catalog.js', 'data/content.js', 'data/seed.js', 'core/store.js', 'core/finance.js'];
 

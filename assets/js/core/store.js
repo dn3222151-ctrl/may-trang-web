@@ -73,9 +73,11 @@
 
   function init() {
     const seedVersion = MT.config.seedVersion;
+    const prevMeta = storage.get('meta');
+    const needsSeedUpgrade = prevMeta && (Number(prevMeta.seedVersion) || 0) < seedVersion;
     let seeded = null;
     const ensure = (key) => {
-      if (db.data[key] != null) return;
+      if (!needsSeedUpgrade && db.data[key] != null) return;
       if (!seeded) seeded = MT.seed.build();
       const value = key === 'inventory' ? buildInventory() : key === 'customProducts' ? [] : seeded[key];
       db.data[key] = value;

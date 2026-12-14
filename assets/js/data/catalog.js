@@ -21,7 +21,7 @@ MT.catalog = (function () {
   const products = [
     {
       id: 'SP-001', slug: 'phan-phu-kiem-dau-may-trang', sku: 'MT-PP-001',
-      name: 'Phấn phủ kiềm dầu Mây Trắng', cat: 'makeup', price: 289000, compareAt: 350000, cost: 112000,
+      name: 'Phấn phủ kiềm dầu Mây Trắng', cat: 'makeup', price: 289000, compareAt: 350000, cost: 159000,
       stock: 128, sold: 1248, rating: 4.9, reviewCount: 214, volume: '8g', weight: 60,
       badge: 'Bán chạy', featured: true, deal: true, dealQty: 40, dealSold: 31,
       short: 'Mỏng nhẹ như mây, kiềm dầu 8 giờ, finish trong veo tự nhiên.',
@@ -37,7 +37,7 @@ MT.catalog = (function () {
     },
     {
       id: 'SP-002', slug: 'kem-duong-am-sen-hong', sku: 'MT-KD-002',
-      name: 'Kem dưỡng ẩm sen hồng', cat: 'skincare', price: 329000, compareAt: 390000, cost: 128000,
+      name: 'Kem dưỡng ẩm sen hồng', cat: 'skincare', price: 329000, compareAt: 390000, cost: 181000,
       stock: 96, sold: 986, rating: 4.8, reviewCount: 168, volume: '50ml', weight: 120,
       badge: '', featured: true, deal: false,
       short: 'Cấp ẩm sâu, làm dịu da nhạy cảm với chiết xuất sen hồng Việt Nam.',
@@ -53,7 +53,7 @@ MT.catalog = (function () {
     },
     {
       id: 'SP-003', slug: 'kem-nen-duong-da-nhe', sku: 'MT-KN-003',
-      name: 'Kem nền dưỡng da nhẹ', cat: 'makeup', price: 359000, compareAt: 0, cost: 142000,
+      name: 'Kem nền dưỡng da nhẹ', cat: 'makeup', price: 359000, compareAt: 0, cost: 197500,
       stock: 74, sold: 642, rating: 4.7, reviewCount: 112, volume: '30ml', weight: 90,
       badge: 'Mới', featured: true, deal: false,
       short: 'Che phủ tự nhiên, dưỡng ẩm, không gây bít lỗ chân lông.',
@@ -149,9 +149,9 @@ MT.catalog = (function () {
     },
     {
       id: 'SP-009', slug: 'xit-khoang-hoa-sen', sku: 'MT-XK-009',
-      name: 'Xịt khoáng hoa sen', cat: 'skincare', price: 169000, compareAt: 0, cost: 52000,
+      name: 'Xịt khoáng hoa sen', cat: 'skincare', price: 169000, compareAt: 0, cost: 93000,
       stock: 220, sold: 1130, rating: 4.6, reviewCount: 118, volume: '100ml', weight: 130,
-      badge: '', featured: false, deal: false,
+      badge: '', featured: true, deal: false,
       short: 'Cấp ẩm tức thì, làm dịu da, dùng được cả khi đang trang điểm.',
       description:
         '<p>Xịt khoáng hoa sen với nước sen cất và khoáng vi lượng giúp cấp ẩm tức thì, làm dịu da khô và mẩn đỏ. Hạt xịt mịn, không làm trôi lớp trang điểm.</p>' +
@@ -181,30 +181,30 @@ MT.catalog = (function () {
     },
     {
       id: 'SP-011', slug: 'combo-cham-soc-toan-dien', sku: 'MT-CB-011',
-      name: 'Combo Chăm sóc toàn diện', cat: 'combo', price: 749000, compareAt: 927000, cost: 318000,
-      stock: 45, sold: 512, rating: 4.9, reviewCount: 76, volume: '4 sản phẩm', weight: 520,
-      badge: 'Tiết kiệm 20%', featured: true, deal: true, dealQty: 30, dealSold: 22,
-      short: 'Sữa rửa mặt + Tẩy trang + Kem dưỡng + Chống nắng — trọn chu trình mỗi ngày.',
+      name: 'Combo chăm sóc toàn diện', cat: 'combo', price: 599000, compareAt: 787000, cost: 329500,
+      stock: 45, sold: 512, rating: 4.9, reviewCount: 76, volume: '3 sản phẩm', weight: 310,
+      badge: 'Tiết kiệm 23,9%', featured: true, deal: true, dealQty: 30, dealSold: 22,
+      short: 'Kem dưỡng ẩm sen hồng + Phấn phủ kiềm dầu + Xịt khoáng hoa sen — tiết kiệm 188.000đ.',
       description:
-        '<p>Combo Chăm sóc toàn diện gồm 4 sản phẩm thiết yếu cho chu trình chăm da tối giản: Sữa rửa mặt rau má 120ml, Tẩy trang hoa hồng 150ml, Kem dưỡng sen hồng 50ml và Kem chống nắng vô cơ 50ml.</p>' +
-        '<p>Tiết kiệm 178.000đ so với mua lẻ, đóng gói trong hộp quà tặng kèm thiệp viết tay.</p>',
-      benefits: ['Tiết kiệm 178.000đ', 'Đủ 4 bước chăm da cơ bản', 'Hộp quà tặng kèm thiệp', 'Phù hợp làm quà tặng'],
+        '<p>Combo chăm sóc toàn diện gồm 3 sản phẩm chủ lực: Kem dưỡng ẩm sen hồng 50ml, Phấn phủ kiềm dầu Mây Trắng 8g và Xịt khoáng hoa sen 100ml.</p>' +
+        '<p>Tiết kiệm 23,9% (188.000đ) so với mua lẻ, đóng gói hộp quà xinh xắn miễn phí kèm thiệp viết tay.</p>',
+      benefits: ['Tiết kiệm 23,9% (188.000đ)', 'Đủ bước dưỡng ẩm – kiềm dầu – làm dịu', 'Hộp quà tặng miễn phí kèm thiệp', 'Phù hợp học sinh, sinh viên & văn phòng'],
       ingredients: 'Xem chi tiết từng sản phẩm trong bộ.',
-      usage: ['Sáng: Rửa mặt → Kem dưỡng → Chống nắng.', 'Tối: Tẩy trang → Rửa mặt → Kem dưỡng.'],
+      usage: ['Sáng: Xịt khoáng → Kem dưỡng → Phấn phủ.', 'Tối: Xịt khoáng → Kem dưỡng.'],
       skin: ['Mọi loại da'],
       images: [IMG + 'sp-011-a.svg', IMG + 'sp-011-b.svg', ING + 'centella.svg'],
       variants: [],
     },
     {
-      id: 'SP-012', slug: 'combo-tan-khach-hang', sku: 'MT-CB-012',
-      name: 'Combo Tân khách hàng', cat: 'combo', price: 399000, compareAt: 548000, cost: 166000,
-      stock: 60, sold: 738, rating: 4.8, reviewCount: 104, volume: '3 sản phẩm', weight: 380,
-      badge: 'Best seller', featured: true, deal: true, dealQty: 50, dealSold: 41,
-      short: 'Bộ trải nghiệm 3 món: rửa mặt, dưỡng ẩm và chống nắng mini.',
+      id: 'SP-012', slug: 'combo-duong-da-co-ban', sku: 'MT-CB-012',
+      name: 'Combo dưỡng da cơ bản', cat: 'combo', price: 399000, compareAt: 498000, cost: 219500,
+      stock: 60, sold: 738, rating: 4.8, reviewCount: 104, volume: '2 sản phẩm', weight: 250,
+      badge: 'Tiết kiệm 19,9%', featured: true, deal: true, dealQty: 50, dealSold: 41,
+      short: 'Kem dưỡng ẩm sen hồng + Xịt khoáng hoa sen — cấp ẩm và làm dịu da mỗi ngày.',
       description:
-        '<p>Combo dành cho người mới bắt đầu: Sữa rửa mặt rau má 50ml, Kem dưỡng sen hồng 15ml và Kem chống nắng 15ml, đựng trong túi vải Mây Trắng.</p>' +
-        '<p>Kích thước nhỏ gọn, phù hợp mang theo du lịch hoặc làm quà tặng thử sản phẩm.</p>',
-      benefits: ['Trải nghiệm 3 sản phẩm best seller', 'Kích thước mini tiện lợi', 'Túi vải Mây Trắng kèm theo', 'Tiết kiệm 149.000đ'],
+        '<p>Combo dưỡng da cơ bản gồm Kem dưỡng ẩm sen hồng 50ml và Xịt khoáng hoa sen 100ml, giúp cấp ẩm sâu và làm dịu da nhạy cảm trong thời tiết nóng ẩm.</p>' +
+        '<p>Tiết kiệm 19,9% (99.000đ) so với mua lẻ từng sản phẩm.</p>',
+      benefits: ['Tiết kiệm 19,9% (99.000đ)', 'Cấp ẩm và làm dịu da tức thì', 'Lành tính cho da nhạy cảm', 'Phù hợp người mới bắt đầu'],
       ingredients: 'Xem chi tiết từng sản phẩm trong bộ.',
       usage: ['Dùng theo hướng dẫn trên từng sản phẩm.'],
       skin: ['Mọi loại da'],
@@ -212,14 +212,14 @@ MT.catalog = (function () {
       variants: [],
     },
     {
-      id: 'SP-013', slug: 'bo-mini-trai-nghiem', sku: 'MT-CB-013',
-      name: 'Bộ mini trải nghiệm', cat: 'combo', price: 259000, compareAt: 337000, cost: 96000,
-      stock: 90, sold: 380, rating: 4.6, reviewCount: 62, volume: '4 sản phẩm mini', weight: 260,
-      badge: '', featured: false, deal: false,
-      short: '4 món mini gọn nhẹ cho chuyến đi, đủ bước làm sạch và dưỡng da.',
+      id: 'SP-013', slug: 'bo-san-pham-mini', sku: 'MT-CB-013',
+      name: 'Bộ sản phẩm mini', cat: 'combo', price: 159000, compareAt: 199000, cost: 87500,
+      stock: 90, sold: 380, rating: 4.6, reviewCount: 62, volume: 'Travel Kit', weight: 180,
+      badge: 'Bán kèm', featured: true, deal: false,
+      short: 'Travel Kit nhỏ gọn tiện lợi mang theo khi đi học, đi làm hoặc du lịch.',
       description:
-        '<p>Bộ mini gồm sữa rửa mặt, tẩy trang, kem dưỡng và son dưỡng dạng mini, đóng gói trong túi zip chống nước. Giải pháp chăm da gọn nhẹ khi đi du lịch hoặc công tác.</p>',
-      benefits: ['4 món mini tiện lợi', 'Túi zip chống nước', 'Đủ bước làm sạch và dưỡng', 'Tiết kiệm 78.000đ'],
+        '<p>Bộ sản phẩm mini (Travel Kit) gồm phiên bản dùng thử nhỏ gọn các sản phẩm chăm da và trang điểm thuần lành của Mây Trắng, đóng gói tiện lợi khi đi học, đi làm hoặc du lịch.</p>',
+      benefits: ['Kích thước nhỏ gọn, tiện mang theo', 'Giá hợp lý cho học sinh, sinh viên', 'Trải nghiệm sản phẩm trước khi mua full size', 'Tiết kiệm 40.000đ'],
       ingredients: 'Xem chi tiết từng sản phẩm trong bộ.',
       usage: ['Dùng theo hướng dẫn trên từng sản phẩm.'],
       skin: ['Mọi loại da'],
@@ -240,6 +240,22 @@ MT.catalog = (function () {
       usage: ['Dùng sau khi tắm, khi da còn ẩm.', 'Massage đều toàn thân, tập trung vùng khô.', 'Dùng 1-2 lần mỗi ngày.'],
       skin: ['Da khô', 'Mọi loại da'],
       images: [IMG + 'sp-014-a.svg', IMG + 'sp-014-b.svg', ING + 'coconut.svg'],
+      variants: [],
+    },
+    {
+      id: 'SP-015', slug: 'combo-trang-diem', sku: 'MT-CB-015',
+      name: 'Combo trang điểm', cat: 'combo', price: 499000, compareAt: 648000, cost: 274500,
+      stock: 55, sold: 410, rating: 4.8, reviewCount: 84, volume: '2 sản phẩm', weight: 150,
+      badge: 'Tiết kiệm 23%', featured: true, deal: false,
+      short: 'Phấn phủ kiềm dầu Mây Trắng + Kem nền dưỡng da nhẹ — lớp nền mỏng nhẹ tự nhiên.',
+      description:
+        '<p>Combo trang điểm nhẹ nhàng gồm Phấn phủ kiềm dầu Mây Trắng 8g và Kem nền dưỡng da nhẹ 30ml. Phù hợp với học sinh, sinh viên và nhân viên văn phòng yêu thích lớp nền tự nhiên, không bí da.</p>' +
+        '<p>Tiết kiệm 23% (149.000đ) so với mua lẻ từng sản phẩm.</p>',
+      benefits: ['Tiết kiệm 23% (149.000đ)', 'Lớp nền mỏng nhẹ, kiềm dầu', 'Không gây bít lỗ chân lông', 'Hộp quà tặng miễn phí'],
+      ingredients: 'Xem chi tiết từng sản phẩm trong bộ.',
+      usage: ['Thoa kem nền dưỡng da nhẹ, sau đó phủ phấn kiềm dầu Mây Trắng.'],
+      skin: ['Da dầu', 'Da hỗn hợp', 'Da nhạy cảm'],
+      images: [IMG + 'sp-001-a.svg', IMG + 'sp-003-a.svg', ING + 'tea.svg'],
       variants: [],
     },
   ];

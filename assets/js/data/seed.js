@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    MÂY TRẮNG – Dữ liệu khởi tạo (demo 12 tháng, thành viên, nhiệm vụ)
    Sinh dữ liệu có tính xác định để biểu đồ và phép tính luôn ổn định.
    ========================================================================== */
@@ -15,34 +15,46 @@ MT.seed = (function () {
 
   const memberSeeds = [
     {
-      id: 'MB-01', name: 'Nguyễn Tiến Dũng', role: 'Quản lý / Vận hành', email: 'dung@maytrang.vn',
-      phone: '0987654321', equityPct: 25, weeklyHours: 20, status: 'active',
-      joinedAt: '2026-01-05', color: '#4F46E5', kpiTarget: 150000000,
-      skills: ['Vận hành', 'Đàm phán', 'Bán sỉ'], note: 'CEO — phụ trách vận hành và phát triển kênh CLB.',
+      id: 'MB-01', name: 'Nguyễn Tiến Dũng', role: 'Quản lý - Điều hành (Kiêm Pháp lý)', email: 'dung@maytrang.vn',
+      phone: '0987654321', equityPct: 14.29, weeklyHours: 15, status: 'active',
+      joinedAt: '2026-01-05', color: '#4F46E5', kpiTarget: 120000000,
+      skills: ['Quản lý vận hành', 'Phát triển sản phẩm', 'Pháp lý'], note: 'Điều hành dự án, ra quyết định chiến lược, quản lý tiến độ và kiêm nhiệm pháp lý.',
     },
     {
-      id: 'MB-02', name: 'Vũ Tiến Thiện Lam', role: 'Nguồn hàng & TMĐT', email: 'lam@maytrang.vn',
-      phone: '0912345678', equityPct: 18.75, weeklyHours: 12, status: 'active',
-      joinedAt: '2026-01-05', color: '#0EA5E9', kpiTarget: 120000000,
-      skills: ['Nguồn hàng', 'Shopee', 'TikTok Shop'], note: 'Quản lý nhà cung cấp và vận hành sàn TMĐT.',
+      id: 'MB-02', name: 'Lê Phương Anh', role: 'Quản lý bán hàng & Affiliate', email: 'phuonganh@maytrang.vn',
+      phone: '0912345678', equityPct: 14.29, weeklyHours: 15, status: 'active',
+      joinedAt: '2026-01-05', color: '#0EA5E9', kpiTarget: 100000000,
+      skills: ['Quản lý nhân sự', 'Bán hàng', 'TikTok Affiliate'], note: 'Quản lý bán hàng, kho – đóng gói – vận chuyển và kênh TikTok Affiliate.',
     },
     {
-      id: 'MB-03', name: 'Hoàng Thu Hương', role: 'Nhân viên Bán hàng', email: 'huong@maytrang.vn',
-      phone: '0977888999', equityPct: 12.5, weeklyHours: 12, status: 'active',
-      joinedAt: '2026-02-10', color: '#D99AA6', kpiTarget: 90000000,
-      skills: ['Tư vấn', 'Chăm sóc khách hàng', 'Livestream'], note: 'Phụ trách bán lẻ và chăm sóc khách hàng.',
+      id: 'MB-03', name: 'Đỗ Hồng An', role: 'Phát triển sản phẩm', email: 'hongan@maytrang.vn',
+      phone: '0977888999', equityPct: 14.29, weeklyHours: 14, status: 'active',
+      joinedAt: '2026-01-10', color: '#D99AA6', kpiTarget: 80000000,
+      skills: ['Phát triển sản phẩm', 'Vận hành kỹ thuật', 'Kiểm soát chất lượng'], note: 'Nghiên cứu nhu cầu, đánh giá và đề xuất danh mục sản phẩm thuần lành.',
     },
     {
-      id: 'MB-04', name: 'Nguyễn Thị Hà Anh', role: 'Quản lý Tài chính', email: 'hanh@maytrang.vn',
-      phone: '0909090909', equityPct: 12.5, weeklyHours: 12, status: 'active',
+      id: 'MB-04', name: 'Ngô Thị Duyên', role: 'Tài chính - Kế toán', email: 'duyen@maytrang.vn',
+      phone: '0909090909', equityPct: 14.29, weeklyHours: 14, status: 'active',
       joinedAt: '2026-01-15', color: '#10B981', kpiTarget: 0,
-      skills: ['Kế toán', 'Thuế', 'Phân tích'], note: 'Theo dõi dòng tiền, thuế và báo cáo tài chính.',
+      skills: ['Kế toán', 'Quản lý ngân sách', 'Phối hợp nhóm'], note: 'Theo dõi thu chi, quản lý ngân sách, tính toán doanh thu và lợi nhuận.',
     },
     {
-      id: 'MB-05', name: 'Đỗ Minh Khang', role: 'Content & Marketing', email: 'khang@maytrang.vn',
-      phone: '0933445566', equityPct: 6.25, weeklyHours: 10, status: 'active',
-      joinedAt: '2026-03-01', color: '#F59E0B', kpiTarget: 80000000,
-      skills: ['Content', 'Quay dựng', 'Ads'], note: 'Sản xuất nội dung và chạy quảng cáo.',
+      id: 'MB-05', name: 'Đỗ Xuân Trường', role: 'Thị trường & Marketing', email: 'xuantruong@maytrang.vn',
+      phone: '0933445566', equityPct: 14.29, weeklyHours: 14, status: 'active',
+      joinedAt: '2026-01-20', color: '#F59E0B', kpiTarget: 90000000,
+      skills: ['Thiết kế', 'Quảng cáo', 'Nội dung số'], note: 'Nghiên cứu thị trường, xây dựng nội dung và quảng bá thương hiệu.',
+    },
+    {
+      id: 'MB-06', name: 'Nguyễn Đức Mạnh', role: 'Quản lý bán hàng (Kho & Vận chuyển)', email: 'ducmanh@maytrang.vn',
+      phone: '0944556677', equityPct: 14.29, weeklyHours: 12, status: 'active',
+      joinedAt: '2026-02-01', color: '#8B5CF6', kpiTarget: 60000000,
+      skills: ['Quản lý kho', 'Đóng gói', 'Vận chuyển'], note: 'Kiểm soát hàng nhập – xuất – tồn, đóng gói và phối hợp đơn vị vận chuyển.',
+    },
+    {
+      id: 'MB-07', name: 'Nguyễn Quang Huy', role: 'Công nghệ thông tin', email: 'quanghuy@maytrang.vn',
+      phone: '0955667788', equityPct: 14.26, weeklyHours: 12, status: 'active',
+      joinedAt: '2026-02-01', color: '#EC4899', kpiTarget: 0,
+      skills: ['Hệ thống kỹ thuật', 'Website', 'Dữ liệu bán hàng'], note: 'Vận hành website, hệ thống bán hàng và các công cụ công nghệ.',
     },
   ];
 
@@ -69,23 +81,20 @@ MT.seed = (function () {
         expressFee: 15000,
         pickupFee: 0,
         fees: { hn: 22000, hcm: 22000, north: 30000, central: 35000, south: 30000 },
-        packagingPerOrder: 4000,
-        avgShipCost: 26000,
+        packagingPerOrder: 0,
+        avgShipCost: 0,
       },
       finance: {
         monthlyFixed: [
-          { id: 'rent', name: 'Mặt bằng & kho', amount: 3000000 },
-          { id: 'salary', name: 'Lương đội ngũ', amount: 6000000 },
-          { id: 'ads', name: 'Marketing cố định', amount: 2000000 },
-          { id: 'tools', name: 'Công cụ & phần mềm', amount: 800000 },
-          { id: 'depreciation', name: 'Khấu hao thiết bị', amount: 500000 },
-          { id: 'other', name: 'Chi phí khác', amount: 800000 },
+          { id: 'ads', name: 'Marketing (Quảng cáo, nội dung, KOC)', amount: 2500000 },
+          { id: 'ops', name: 'Vận hành (Kho, bao bì, phần mềm)', amount: 1500000 },
+          { id: 'salary', name: 'Hỗ trợ nhân sự bán hàng & CSKH', amount: 2000000 },
         ],
-        marketingRatePct: 8,
-        tax: { enabled: true, threshold: 200000000, vatPct: 1, pitPct: 0.5 },
-        channelFees: { website: 1.2, shopee: 11.5, tiktok: 9.5, facebook: 2.5, event: 1.5, wholesale: 0 },
-        targetRevenue: 500000000,
-        initialInvestment: 80000000,
+        marketingRatePct: 0,
+        tax: { enabled: false, threshold: 200000000, vatPct: 1, pitPct: 0.5 },
+        channelFees: { website: 7.5, shopee: 12.2, tiktok: 11.5, facebook: 9.5, event: 6.0, wholesale: 0 },
+        targetRevenue: 420000000,
+        initialInvestment: 100000000,
         discountRatePct: 12,
         growthY2Pct: 35,
         growthY3Pct: 28,
@@ -147,7 +156,7 @@ MT.seed = (function () {
     const orders = [];
     let seq = 0;
     const channelPool = [
-      ['website', 40], ['shopee', 17], ['tiktok', 12], ['facebook', 14], ['event', 17],
+      ['website', 22], ['shopee', 32], ['tiktok', 28], ['facebook', 12], ['event', 6],
     ];
     const pickChannel = () => {
       const total = util.sum(channelPool, (c) => c[1]);
@@ -164,13 +173,36 @@ MT.seed = (function () {
       return settings.shipping.fees[meta.zone] || 30000;
     };
 
+    // Kế hoạch đơn hoàn tất theo quý (tổng 1.200 đơn/năm, AOV ~350.000đ -> 420tr/năm):
+    // Quý I: 60/tháng | Quý II: 80/tháng | Quý III: 110/tháng | Quý IV: 150/tháng
+    const monthlyTargets = [60, 60, 60, 80, 80, 80, 110, 110, 110, 150, 150, 150];
+    // Giỏ hàng mẫu phân bổ theo cơ cấu doanh thu tài liệu (AOV ~350.000đ)
+    const basketPool = [
+      { items: [['SP-002', 1]], w: 26 },
+      { items: [['SP-001', 1]], w: 18 },
+      { items: [['SP-003', 1]], w: 16 },
+      { items: [['SP-013', 1]], w: 5 },
+      { items: [['SP-013', 2]], w: 3 },
+      { items: [['SP-009', 1]], w: 6 },
+      { items: [['SP-012', 1]], w: 10 },
+      { items: [['SP-015', 1]], w: 8 },
+      { items: [['SP-011', 1]], w: 8 },
+    ];
+    const pickBasket = () => {
+      const total = util.sum(basketPool, (b) => b.w);
+      let r = rand() * total;
+      for (const b of basketPool) {
+        if (r < b.w) return b.items;
+        r -= b.w;
+      }
+      return basketPool[0].items;
+    };
+
     for (let back = 11; back >= 0; back--) {
       const monthDate = new Date(now.getFullYear(), now.getMonth() - back, 1);
       const isCurrent = back === 0;
       const days = isCurrent ? now.getDate() : util.daysInMonth(monthDate);
-      const base = 17 + (11 - back) * 2.8;
-      let count = Math.round(base * (0.88 + rand() * 0.28));
-      if (isCurrent) count = Math.max(2, Math.round((count * days) / 30));
+      const count = monthlyTargets[11 - back];
 
       for (let i = 0; i < count; i++) {
         seq += 1;
@@ -178,32 +210,22 @@ MT.seed = (function () {
         const createdAt = new Date(monthDate.getFullYear(), monthDate.getMonth(), day, int(8, 21), int(0, 59), 0);
         const channel = pickChannel();
         const customer = chance(0.28) ? pick(customerSeeds) : customerSeeds[(seq * 7) % customerSeeds.length];
-        const itemCount = channel === 'event' ? int(2, 3) : int(1, 3);
-        const chosen = [];
-        while (chosen.length < itemCount) {
-          const product = pick(MT.catalog.products.filter((p) => p.cat !== 'combo' || chance(0.35)));
-          if (!chosen.some((x) => x.product.id === product.id)) chosen.push({ product, qty: chance(0.75) ? 1 : 2 });
-        }
-        const items = chosen.map(({ product, qty }) => ({
-          productId: product.id,
-          name: product.name,
-          variant: product.variants.length ? pick(product.variants).name : '',
-          price: product.price,
-          cost: product.cost,
-          qty,
-          image: product.images[0],
-        }));
+        const basket = pickBasket();
+        const items = basket.map(([pid, qty]) => {
+          const product = MT.catalog.byId(pid) || MT.catalog.products[0];
+          return {
+            productId: product.id,
+            name: product.name,
+            variant: product.variants.length ? pick(product.variants).name : '',
+            price: product.price,
+            cost: product.cost,
+            qty,
+            image: product.images[0],
+          };
+        });
         const subtotal = util.sum(items, (it) => it.price * it.qty);
-        let discount = 0;
-        let couponCode = '';
-        if (channel === 'website' && chance(0.32)) {
-          couponCode = pick(['MAY10', 'FREESHIP', 'WELCOME50', 'COMBO20']);
-          if (couponCode === 'MAY10') discount = Math.min(Math.round(subtotal * 0.1), 100000);
-          else if (couponCode === 'WELCOME50') discount = 50000;
-          else if (couponCode === 'COMBO20') discount = Math.min(Math.round(subtotal * 0.2), 180000);
-        } else if (channel !== 'website' && chance(0.08)) {
-          discount = Math.round(subtotal * 0.05);
-        }
+        const discount = 0;
+        const couponCode = '';
         const afterDiscount = subtotal - discount;
         let shippingFee = 0;
         if (channel === 'website' || channel === 'facebook') {
@@ -217,22 +239,14 @@ MT.seed = (function () {
 
         const ageDays = Math.max(0, Math.round((now - createdAt) / 86400000));
         let status = 'completed';
-        if (ageDays > 25) status = chance(0.95) ? 'completed' : (chance(0.5) ? 'shipping' : 'cancelled');
-        else if (ageDays > 10) {
+        if (ageDays <= 2) {
           const r = rand();
-          status = r < 0.7 ? 'completed' : r < 0.9 ? 'shipping' : r < 0.95 ? 'packing' : r < 0.98 ? 'confirmed' : 'cancelled';
-        } else if (ageDays > 3) {
-          const r = rand();
-          status = r < 0.36 ? 'shipping' : r < 0.66 ? 'packing' : r < 0.9 ? 'completed' : r < 0.96 ? 'confirmed' : 'cancelled';
-        } else {
-          const r = rand();
-          status = r < 0.18 ? 'pending' : r < 0.62 ? 'confirmed' : r < 0.87 ? 'packing' : r < 0.94 ? 'shipping' : 'cancelled';
+          status = r < 0.25 ? 'shipping' : r < 0.5 ? 'packing' : 'completed';
         }
-        if (channel === 'shopee' || channel === 'tiktok') status = status === 'pending' ? 'confirmed' : status;
 
         let paymentStatus = 'unpaid';
         if (paymentMethod === 'platform' || paymentMethod === 'bank' || paymentMethod === 'card' || paymentMethod === 'momo') {
-          paymentStatus = status === 'cancelled' ? (chance(0.5) ? 'refunded' : 'unpaid') : 'paid';
+          paymentStatus = 'paid';
         } else if (status === 'completed') paymentStatus = 'paid';
 
         orders.push({
@@ -247,32 +261,6 @@ MT.seed = (function () {
           shippingFee, total, paymentMethod, paymentStatus, status,
           source: 'seed',
           timeline: buildTimeline(createdAt, status, paymentMethod, paymentStatus),
-        });
-      }
-
-      // Đơn sỉ cho CLB / doanh nghiệp
-      const wholesaleCount = back === 0 ? (days > 10 ? 1 : 0) : int(1, 3);
-      for (let j = 0; j < wholesaleCount; j++) {
-        seq += 1;
-        const org = pick(orgSeeds);
-        const product = pick(MT.catalog.products.filter((p) => ['SP-011', 'SP-012', 'SP-002', 'SP-005'].includes(p.id)));
-        const qty = int(8, 22);
-        const createdAt = new Date(monthDate.getFullYear(), monthDate.getMonth(), int(1, days), int(9, 17), int(0, 59), 0);
-        const items = [{
-          productId: product.id, name: product.name, variant: '', price: product.price,
-          cost: product.cost, qty, image: product.images[0],
-        }];
-        const subtotal = product.price * qty;
-        const discount = Math.round(subtotal * (0.12 + rand() * 0.06));
-        const total = subtotal - discount;
-        const status = back > 1 ? 'completed' : (chance(0.7) ? 'completed' : 'shipping');
-        orders.push({
-          id: 'OD-' + seq, code: 'MT' + String(createdAt.getFullYear()).slice(-2) + String(createdAt.getMonth() + 1).padStart(2, '0') + String(seq).padStart(4, '0'),
-          createdAt: createdAt.toISOString(), channel: 'wholesale',
-          customer: { name: org.name, phone: org.phone, email: org.email, address: org.address, province: org.province, note: 'Đơn sỉ CLB — xuất hoá đơn bán hàng' },
-          items, subtotal, discount, couponCode: '', shippingFee: 0, total,
-          paymentMethod: 'bank', paymentStatus: 'paid', status, source: 'seed',
-          timeline: buildTimeline(createdAt, status, 'bank', 'paid'),
         });
       }
     }
@@ -336,7 +324,7 @@ MT.seed = (function () {
           ev('EV-04', 'image', { url: U('photo-1611162617213-7d7a39e9b1d7', 900), name: 'storyboard-tiktok.jpg', note: 'Storyboard 3 clip', at: at(0, 9) }),
         ],
         activity: [
-          { at: at(8), text: 'Giao việc cho Đỗ Minh Khang', by: 'MB-01' },
+          { at: at(8), text: 'Giao việc cho Đỗ Xuân Trường', by: 'MB-01' },
           { at: at(1), text: 'Chuyển sang Chờ duyệt', by: 'MB-05' },
         ],
       },
@@ -348,7 +336,7 @@ MT.seed = (function () {
         evidence: [
           ev('EV-05', 'text', { text: 'Doanh thu Shopee tháng 10: 38.640.000đ. Phí sàn 4.443.600đ, phí ship 1.120.000đ. Số tiền về tài khoản: 33.076.400đ. Khớp với sao kê ngày 05/11.', at: at(4, 11) }),
         ],
-        activity: [{ at: at(15), text: 'Giao việc cho Nguyễn Thị Hà Anh', by: 'MB-01' }, { at: at(4), text: 'Hoàn thành nhiệm vụ', by: 'MB-04' }],
+        activity: [{ at: at(15), text: 'Giao việc cho Ngô Thị Duyên', by: 'MB-01' }, { at: at(4), text: 'Hoàn thành nhiệm vụ', by: 'MB-04' }],
       },
       {
         id: 'TK-04', code: 'CV-004', title: 'Bổ sung ảnh thực tế cho landing phấn phủ',
@@ -358,14 +346,14 @@ MT.seed = (function () {
         evidence: [
           ev('EV-06', 'image', { url: U('photo-1596462502278-27bfdc403348', 900), name: 'swatch-3-tong.jpg', note: 'Swatch 3 tông dưới ánh sáng tự nhiên', at: at(1, 15) }),
         ],
-        activity: [{ at: at(5), text: 'Giao việc cho Đỗ Minh Khang', by: 'MB-01' }, { at: at(1), text: 'Cập nhật tiến độ 40%', by: 'MB-05' }],
+        activity: [{ at: at(5), text: 'Giao việc cho Đỗ Xuân Trường', by: 'MB-01' }, { at: at(1), text: 'Cập nhật tiến độ 40%', by: 'MB-05' }],
       },
       {
         id: 'TK-05', code: 'CV-005', title: 'Nhập lô serum vitamin C đợt 2',
         desc: 'Liên hệ nhà cung cấp, xác nhận giá và thời gian giao 200 chai. Kiểm tra hạn sử dụng tối thiểu 18 tháng.',
         assigneeId: 'MB-02', priority: 'high', status: 'todo', progress: 0,
         dueDate: d(5), createdAt: at(2), estimateHours: 3, tags: ['Nguồn hàng'],
-        evidence: [], activity: [{ at: at(2), text: 'Giao việc cho Vũ Tiến Thiện Lam', by: 'MB-01' }],
+        evidence: [], activity: [{ at: at(2), text: 'Giao việc cho Lê Phương Anh', by: 'MB-01' }],
       },
       {
         id: 'TK-06', code: 'CV-006', title: 'Chốt bảng giá sỉ cho 15 CLB',
@@ -373,7 +361,7 @@ MT.seed = (function () {
         assigneeId: 'MB-01', priority: 'high', status: 'review', progress: 90,
         dueDate: d(2), createdAt: at(10), estimateHours: 5, actualHours: 4, tags: ['Bán sỉ', 'CLB'],
         evidence: [
-          ev('EV-07', 'text', { text: 'Đã hoàn thiện 3 mức giá: 10-20 bộ (10%), 21-40 bộ (15%), từ 41 bộ (18%). Chờ chị Hà Anh kiểm tra lại biên lợi nhuận.', at: at(1, 10) }),
+          ev('EV-07', 'text', { text: 'Đã hoàn thiện 3 mức giá: 10-20 bộ (10%), 21-40 bộ (15%), từ 41 bộ (18%). Chờ Ngô Thị Duyên kiểm tra lại biên lợi nhuận.', at: at(1, 10) }),
         ],
         activity: [{ at: at(10), text: 'Giao việc cho Nguyễn Tiến Dũng', by: 'MB-01' }, { at: at(1), text: 'Chuyển sang Chờ duyệt', by: 'MB-01' }],
       },
@@ -385,18 +373,18 @@ MT.seed = (function () {
         evidence: [
           ev('EV-08', 'text', { text: 'Ngày 1: 4.2tr impressions, CTR 1.8%, CPA 92k — cao hơn mục tiêu 70k. Đang thử đổi hook 3 giây đầu.', at: at(0, 8) }),
         ],
-        activity: [{ at: at(4), text: 'Giao việc cho Đỗ Minh Khang', by: 'MB-01' }, { at: at(0), text: 'Cập nhật tiến độ 55%', by: 'MB-05' }],
+        activity: [{ at: at(4), text: 'Giao việc cho Đỗ Xuân Trường', by: 'MB-01' }, { at: at(0), text: 'Cập nhật tiến độ 55%', by: 'MB-05' }],
       },
       {
         id: 'TK-08', code: 'CV-008', title: 'Cập nhật tồn kho sau kiểm kê',
         desc: 'Kiểm kê thực tế toàn bộ SKU, đối chiếu với hệ thống và điều chỉnh chênh lệch. Ghi nhận hàng lỗi, hàng hết hạn.',
-        assigneeId: 'MB-02', priority: 'medium', status: 'done', progress: 100,
+        assigneeId: 'MB-06', priority: 'medium', status: 'done', progress: 100,
         dueDate: d(-5), createdAt: at(12), completedAt: at(5), estimateHours: 4, actualHours: 5, tags: ['Kho vận'],
         evidence: [
           ev('EV-09', 'image', { url: U('photo-1586528116311-ad8dd3c8310d', 900), name: 'kiem-ke-kho.jpg', note: 'Biên bản kiểm kê có chữ ký 2 thành viên', at: at(5, 17) }),
           ev('EV-10', 'text', { text: 'Chênh lệch 3 chai serum (hết hạn), 2 hộp phấn móp. Đã điều chỉnh giảm kho và tạo phiếu xuất huỷ.', at: at(5, 17) }),
         ],
-        activity: [{ at: at(12), text: 'Giao việc cho Vũ Tiến Thiện Lam', by: 'MB-01' }, { at: at(5), text: 'Hoàn thành nhiệm vụ', by: 'MB-02' }],
+        activity: [{ at: at(12), text: 'Giao việc cho Nguyễn Đức Mạnh', by: 'MB-01' }, { at: at(5), text: 'Hoàn thành nhiệm vụ', by: 'MB-06' }],
       },
       {
         id: 'TK-09', code: 'CV-009', title: 'Gửi báo cáo tài chính tháng 10',
@@ -404,14 +392,14 @@ MT.seed = (function () {
         assigneeId: 'MB-04', priority: 'high', status: 'done', progress: 100,
         dueDate: d(-6), createdAt: at(16), completedAt: at(6), estimateHours: 5, actualHours: 4, tags: ['Tài chính'],
         evidence: [{ id: 'EV-11', type: 'text', text: 'Đã gửi báo cáo 04/11. Doanh thu 42.8tr, lợi nhuận ròng 3.1tr, dòng tiền dương 6.4tr. File lưu tại drive tài chính.', by: 'MB-04', at: at(6, 9) }],
-        activity: [{ at: at(16), text: 'Giao việc cho Nguyễn Thị Hà Anh', by: 'MB-01' }, { at: at(6), text: 'Hoàn thành nhiệm vụ', by: 'MB-04' }],
+        activity: [{ at: at(16), text: 'Giao việc cho Ngô Thị Duyên', by: 'MB-01' }, { at: at(6), text: 'Hoàn thành nhiệm vụ', by: 'MB-04' }],
       },
       {
         id: 'TK-10', code: 'CV-010', title: 'Tuyển CTV bán hàng thời vụ Tết',
         desc: 'Đăng tuyển 5 CTV cho mùa Tết 2027, phỏng vấn và đào tạo quy trình tư vấn, chốt đơn.',
-        assigneeId: 'MB-03', priority: 'medium', status: 'todo', progress: 0,
+        assigneeId: 'MB-02', priority: 'medium', status: 'todo', progress: 0,
         dueDate: d(9), createdAt: at(3), estimateHours: 8, tags: ['Nhân sự', 'Tết'],
-        evidence: [], activity: [{ at: at(3), text: 'Giao việc cho Hoàng Thu Hương', by: 'MB-01' }],
+        evidence: [], activity: [{ at: at(3), text: 'Giao việc cho Lê Phương Anh', by: 'MB-01' }],
       },
       {
         id: 'TK-11', code: 'CV-011', title: 'Thiết kế banner Tết 2027',
@@ -419,17 +407,17 @@ MT.seed = (function () {
         assigneeId: 'MB-05', priority: 'medium', status: 'todo', progress: 15,
         dueDate: d(-1), createdAt: at(9), estimateHours: 6, tags: ['Thiết kế', 'Tết'],
         evidence: [{ id: 'EV-12', type: 'text', by: 'MB-05', text: 'Đã phác 2 hướng màu, đang chờ duyệt hướng đỏ son.', at: at(1, 11) }],
-        activity: [{ at: at(9), text: 'Giao việc cho Đỗ Minh Khang', by: 'MB-01' }],
+        activity: [{ at: at(9), text: 'Giao việc cho Đỗ Xuân Trường', by: 'MB-01' }],
       },
       {
         id: 'TK-12', code: 'CV-012', title: 'Gọi lại 20 khách hàng chưa chốt',
         desc: 'Danh sách khách đã thêm giỏ nhưng chưa thanh toán trong 14 ngày. Tư vấn, gửi mã ưu đãi WELCOME50.',
-        assigneeId: 'MB-03', priority: 'high', status: 'doing', progress: 45,
+        assigneeId: 'MB-02', priority: 'high', status: 'doing', progress: 45,
         dueDate: d(1), createdAt: at(3), estimateHours: 4, actualHours: 2, tags: ['Bán hàng', 'CRM'],
         evidence: [
           ev('EV-13', 'text', { text: 'Đã gọi 9/20 khách, 3 khách chốt đơn (tổng 1.240.000đ). 4 khách hẹn gọi lại cuối tuần, 2 khách không nghe máy.', at: at(0, 11) }),
         ],
-        activity: [{ at: at(3), text: 'Giao việc cho Hoàng Thu Hương', by: 'MB-01' }, { at: at(0), text: 'Cập nhật tiến độ 45%', by: 'MB-03' }],
+        activity: [{ at: at(3), text: 'Giao việc cho Lê Phương Anh', by: 'MB-01' }, { at: at(0), text: 'Cập nhật tiến độ 45%', by: 'MB-02' }],
       },
       {
         id: 'TK-13', code: 'CV-013', title: 'Hoàn thiện hồ sơ thuế hộ kinh doanh',
@@ -439,7 +427,7 @@ MT.seed = (function () {
         evidence: [
           ev('EV-14', 'text', { text: 'Đã chuẩn bị đủ: tờ khai, bảng kê doanh thu, chứng từ chi phí. Còn thiếu xác nhận của kế toán dịch vụ.', at: at(1, 9) }),
         ],
-        activity: [{ at: at(7), text: 'Giao việc cho Nguyễn Thị Hà Anh', by: 'MB-01' }, { at: at(1), text: 'Chuyển sang Chờ duyệt', by: 'MB-04' }],
+        activity: [{ at: at(7), text: 'Giao việc cho Ngô Thị Duyên', by: 'MB-01' }, { at: at(1), text: 'Chuyển sang Chờ duyệt', by: 'MB-04' }],
       },
       {
         id: 'TK-14', code: 'CV-014', title: 'Kiểm tra feedback 1-2 sao trên Shopee',
@@ -449,7 +437,7 @@ MT.seed = (function () {
         evidence: [
           ev('EV-15', 'text', { text: 'Có 7 đánh giá dưới 3 sao: 4 do giao chậm, 2 do hộp móp, 1 do kỳ vọng màu. Đã phản hồi 100%, tặng voucher cho 3 khách.', at: at(2, 16) }),
         ],
-        activity: [{ at: at(8), text: 'Giao việc cho Hoàng Thu Hương', by: 'MB-01' }, { at: at(2), text: 'Hoàn thành nhiệm vụ', by: 'MB-03' }],
+        activity: [{ at: at(8), text: 'Giao việc cho Đỗ Hồng An', by: 'MB-01' }, { at: at(2), text: 'Hoàn thành nhiệm vụ', by: 'MB-03' }],
       },
       {
         id: 'TK-15', code: 'CV-015', title: 'Chuẩn bị booth bán tại sân tập',
@@ -461,12 +449,12 @@ MT.seed = (function () {
       {
         id: 'TK-16', code: 'CV-016', title: 'Chụp ảnh bộ sản phẩm mới',
         desc: 'Chụp 5 SKU mới trên nền trắng và nền lifestyle, xuất file 2000px cho website và sàn TMĐT.',
-        assigneeId: 'MB-05', priority: 'medium', status: 'done', progress: 100,
-        dueDate: d(-4), createdAt: at(14), completedAt: at(4), estimateHours: 7, actualHours: 6, tags: ['Content', 'Nhiếp ảnh'],
+        assigneeId: 'MB-07', priority: 'medium', status: 'done', progress: 100,
+        dueDate: d(-4), createdAt: at(14), completedAt: at(4), estimateHours: 7, actualHours: 6, tags: ['Website', 'Công nghệ'],
         evidence: [
           ev('EV-16', 'image', { url: U('photo-1522335789203-aabd1fc54bc9', 900), name: 'bo-anh-san-pham.jpg', note: 'Preview ảnh bộ sản phẩm mới', at: at(4, 15) }),
         ],
-        activity: [{ at: at(14), text: 'Giao việc cho Đỗ Minh Khang', by: 'MB-01' }, { at: at(4), text: 'Hoàn thành nhiệm vụ', by: 'MB-05' }],
+        activity: [{ at: at(14), text: 'Giao việc cho Nguyễn Quang Huy', by: 'MB-01' }, { at: at(4), text: 'Hoàn thành nhiệm vụ', by: 'MB-07' }],
       },
     ];
   }

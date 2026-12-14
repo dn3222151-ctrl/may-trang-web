@@ -107,7 +107,7 @@ MT.content = (function () {
   const testimonials = [
     { name: 'Ngọc Anh', city: 'Hà Nội', rating: 5, text: 'Phấn phủ mịn thật sự, da mình dầu mà đến chiều vẫn không bóng. Hộp đẹp, giao nhanh.' },
     { name: 'Thu Hà', city: 'TP.HCM', rating: 5, text: 'Kem dưỡng sen hồng dùng rất thích, thấm nhanh, mùi nhẹ. Da mình nhạy cảm mà không bị kích ứng.' },
-    { name: 'Minh Trang', city: 'Đà Nẵng', rating: 4, text: 'Combo tân khách hàng đáng tiền, đủ dùng thử. Sẽ mua full size sau khi dùng hết.' },
+    { name: 'Minh Trang', city: 'Đà Nẵng', rating: 4, text: 'Combo dưỡng da cơ bản đáng tiền, dùng rất dịu. Sẽ mua thêm Combo chăm sóc toàn diện.' },
   ];
 
   const reviewsSeed = [
@@ -123,8 +123,8 @@ MT.content = (function () {
     { productId: 'SP-007', name: 'Hà My', rating: 5, daysAgo: 9, verified: true, text: 'Serum thấm nhanh, không dính. Sau 3 tuần da sáng hơn rõ, thâm mờ dần.' },
     { productId: 'SP-008', name: 'Quỳnh Anh', rating: 4, daysAgo: 16, verified: true, text: 'Mặt nạ hút dầu tốt, rửa dễ. Hơi khô nhẹ nên mình chỉ dùng vùng chữ T.' },
     { productId: 'SP-010', name: 'Trà My', rating: 5, daysAgo: 5, verified: true, text: 'Son dưỡng mềm môi, mùi dừa thơm nhẹ. Mình dùng làm lót son rất hợp.' },
-    { productId: 'SP-011', name: 'Diệu Linh', rating: 5, daysAgo: 7, verified: true, text: 'Combo đóng hộp quà rất đẹp, mình mua tặng mẹ. Đủ 4 bước, tiết kiệm hơn mua lẻ.' },
-    { productId: 'SP-012', name: 'Hoàng Yến', rating: 5, daysAgo: 13, verified: true, text: 'Bộ mini xinh, đủ dùng thử 2 tuần. Túi vải đựng rất tiện mang đi du lịch.' },
+    { productId: 'SP-011', name: 'Diệu Linh', rating: 5, daysAgo: 7, verified: true, text: 'Combo chăm sóc toàn diện đóng hộp quà rất đẹp, đủ kem dưỡng, phấn phủ và xịt khoáng, tiết kiệm hơn mua lẻ.' },
+    { productId: 'SP-012', name: 'Hoàng Yến', rating: 5, daysAgo: 13, verified: true, text: 'Combo dưỡng da cơ bản rất hợp da nhạy cảm, dùng mỗi ngày dịu nhẹ, giao hàng nhanh.' },
     { productId: 'SP-006', name: 'Thanh Huyền', rating: 5, daysAgo: 4, verified: true, text: 'Tẩy trang sạch cả mascara chống nước, không cay mắt. Rất đáng tiền.' },
     { productId: 'SP-009', name: 'Vy', rating: 4, daysAgo: 20, verified: true, text: 'Xịt mịn, không làm trôi makeup. Mùi sen nhẹ, mùa hè dùng rất mát.' },
     { productId: 'SP-014', name: 'Bích Ngọc', rating: 5, daysAgo: 15, verified: true, text: 'Bơ dưỡng thể thơm dừa, thấm nhanh không bết. Da mình khô mà dùng rất mềm.' },
@@ -140,10 +140,10 @@ MT.content = (function () {
   ];
 
   const storyStats = [
-    { value: '2019', label: 'Khởi nguồn từ xưởng nhỏ tại Hà Nội' },
-    { value: '32.000+', label: 'Khách hàng tin dùng' },
-    { value: '5', label: 'Vùng nguyên liệu tại Việt Nam' },
-    { value: '100%', label: 'Không thử nghiệm trên động vật' },
+    { value: '2026', label: 'Khởi nguồn dự án tại Hà Nội' },
+    { value: '1.200+', label: 'Mục tiêu đơn hàng năm đầu' },
+    { value: '5', label: 'Dòng sản phẩm thuần lành chủ lực' },
+    { value: '100%', label: 'Minh bạch thành phần & nguồn gốc' },
   ];
 
   return { trust, certifications, ingredients, articles, testimonials, reviewsSeed, faqs, storyStats };

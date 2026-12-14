@@ -82,12 +82,11 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1.5rem; }
 .logo { display: flex; align-items: center; gap: .6rem; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: .02em; flex: none; }
 .logo__mark {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: conic-gradient(from 210deg, var(--may-blue), var(--may-pink), var(--may-white), var(--may-blue));
-  box-shadow: 0 6px 16px rgba(169, 199, 221, .5);
-  animation: spinSlow 18s linear infinite; flex: none;
+  width: 38px; height: 38px; border-radius: 10px;
+  object-fit: cover; display: block;
+  box-shadow: 0 4px 12px rgba(110, 155, 184, .28);
+  flex: none;
 }
-@keyframes spinSlow { to { transform: rotate(360deg); } }
 .logo b { color: var(--may-blue-deep); }
 .nav-links { display: flex; gap: 1.7rem; font-weight: 700; font-size: .92rem; }
 .nav-links a { position: relative; padding: .3rem 0; color: var(--may-ink); white-space: nowrap; }
